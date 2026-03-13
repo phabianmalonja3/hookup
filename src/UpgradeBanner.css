@@ -1,0 +1,612 @@
+/* src/components/UpgradeBanner.css */
+
+/* Banner */
+.upgrade-banner {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  padding: 24px 0;
+  margin: 30px 0;
+  color: white;
+  transition: all 0.3s ease;
+  border-top: 1px solid #333;
+  border-bottom: 1px solid #333;
+}
+
+.banner-text {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 16px;
+  color: white;
+}
+
+.banner-icon {
+  color: #ff4d4d;
+  margin-right: 10px;
+}
+
+.plans-link {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 15px;
+  margin-right: 20px;
+  cursor: pointer;
+  opacity: 0.9;
+  padding: 8px 16px;
+  transition: all 0.2s ease;
+}
+
+.plans-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.sponsor-btn {
+  background: white;
+  border: none;
+  color: #1a1a1a;
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.sponsor-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  background: #f8f8f8;
+}
+
+/* Plans Modal */
+.plans-modal .modal-content {
+  border-radius: 16px;
+  overflow: hidden;
+  background: white;
+  color: #333;
+}
+
+.plans-modal .modal-header {
+  border-bottom: 1px solid #eaeaea;
+  padding: 16px 20px;
+  background: #f8f9fa;
+}
+
+.plans-modal .modal-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  display: flex;
+  align-items: center;
+}
+
+.plans-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.plan-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid #eaeaea;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  background: white;
+}
+
+.plan-card:hover {
+  border-color: #ff4d4d;
+  box-shadow: 0 4px 12px rgba(255,77,77,0.1);
+  transform: translateX(5px);
+}
+
+.plan-card.popular {
+  border: 2px solid #ff4d4d;
+  background: #fff5f5;
+}
+
+.popular-badge {
+  position: absolute;
+  top: -10px;
+  right: 20px;
+  background: #ff4d4d;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.plan-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.plan-icon {
+  color: #ff4d4d;
+}
+
+.plan-icon.popular-icon {
+  color: #ff4d4d;
+}
+
+.plan-info h5 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #333;
+}
+
+.plan-desc {
+  font-size: 13px;
+  color: #666;
+  margin: 0;
+}
+
+.plan-price {
+  text-align: right;
+}
+
+.amount {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ff4d4d;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.choose-btn {
+  background: transparent;
+  border: 1px solid #ff4d4d;
+  color: #ff4d4d;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+}
+
+.choose-btn:hover {
+  background: #ff4d4d;
+  color: white;
+}
+
+/* Sponsor Modal */
+.sponsor-modal .modal-content {
+  border-radius: 16px;
+  background: white;
+}
+
+.sponsor-modal .modal-header {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  color: white;
+  border: none;
+}
+
+.sponsor-modal .modal-header .btn-close {
+  filter: brightness(0) invert(1);
+}
+
+.sponsor-modal .modal-title {
+  color: white;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+}
+
+.sponsor-benefits {
+  margin-bottom: 24px;
+}
+
+.sponsor-benefits h6 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.benefits-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.benefit-item:last-child {
+  border-bottom: none;
+}
+
+.benefit-icon {
+  color: #ff4d4d;
+  flex-shrink: 0;
+}
+
+.benefit-item span {
+  font-size: 14px;
+  color: #333;
+}
+
+/* Sponsor Pricing */
+.sponsor-pricing {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.price-card {
+  background: #f8f9fa;
+  padding: 20px 15px;
+  border-radius: 12px;
+  text-align: center;
+  position: relative;
+  border: 1px solid #eaeaea;
+  transition: all 0.2s ease;
+}
+
+.price-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+.price-card.popular {
+  border: 2px solid #ffd700;
+  background: #fff9e6;
+}
+
+.save-badge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffd700;
+  color: #333;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.price-header svg {
+  color: #ff4d4d;
+}
+
+.price-header h5 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.price-header .price {
+  font-size: 20px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.price-header .price span {
+  font-size: 12px;
+  color: #999;
+  font-weight: normal;
+}
+
+.sponsor-now-btn {
+  background: #ffd700;
+  border: none;
+  color: #333;
+  padding: 8px 16px;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sponsor-now-btn:hover {
+  background: #ffed4e;
+  transform: scale(1.05);
+}
+
+/* Payment Modal */
+.payment-modal .modal-content {
+  border-radius: 16px;
+}
+
+.payment-modal .modal-header {
+  border-bottom: 1px solid #eaeaea;
+}
+
+.payment-details {
+  text-align: center;
+  padding: 10px;
+}
+
+.selected-plan-info {
+  margin-bottom: 25px;
+}
+
+.selected-plan-info svg {
+  color: #ff4d4d;
+}
+
+.selected-plan-info h5 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.selected-plan-info .price {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ff4d4d;
+}
+
+.payment-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  margin-top: 15px;
+}
+
+.payment-method {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #eaeaea;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.payment-method:hover {
+  border-color: #ff4d4d;
+  background: #fff5f5;
+}
+
+.payment-method input[type="radio"] {
+  margin: 0;
+  cursor: pointer;
+}
+
+.payment-method label {
+  cursor: pointer;
+  flex: 1;
+  font-size: 14px;
+}
+
+.payment-btn {
+  background: #ff4d4d;
+  border: none;
+  color: white;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.payment-btn:hover {
+  background: #ff3333;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255,77,77,0.3);
+}
+
+/* Dark Mode */
+body.dark-mode .upgrade-banner {
+  background: linear-gradient(135deg, #111 0%, #222 100%);
+  border-top-color: #333;
+  border-bottom-color: #333;
+}
+
+body.dark-mode .plans-link {
+  color: white;
+}
+
+body.dark-mode .sponsor-btn {
+  background: #333;
+  color: white;
+}
+
+body.dark-mode .sponsor-btn:hover {
+  background: #404040;
+}
+
+body.dark-mode .plans-modal .modal-content {
+  background: #2d2d2d;
+  color: white;
+}
+
+body.dark-mode .plans-modal .modal-header {
+  background: #1a1a1a;
+  border-bottom-color: #404040;
+}
+
+body.dark-mode .plans-modal .modal-title {
+  color: white;
+}
+
+body.dark-mode .plan-card {
+  background: #2d2d2d;
+  border-color: #404040;
+}
+
+body.dark-mode .plan-card:hover {
+  border-color: #ff4d4d;
+  background: #333;
+}
+
+body.dark-mode .plan-card.popular {
+  background: #333;
+  border-color: #ff4d4d;
+}
+
+body.dark-mode .plan-info h5 {
+  color: white;
+}
+
+body.dark-mode .plan-desc {
+  color: #aaa;
+}
+
+body.dark-mode .modal .btn-close {
+  filter: brightness(0) invert(1);
+}
+
+body.dark-mode .sponsor-modal .modal-content {
+  background: #2d2d2d;
+}
+
+body.dark-mode .sponsor-benefits h6 {
+  color: white;
+}
+
+body.dark-mode .benefit-item {
+  border-bottom-color: #404040;
+}
+
+body.dark-mode .benefit-item span {
+  color: white;
+}
+
+body.dark-mode .price-card {
+  background: #1a1a1a;
+  border-color: #404040;
+}
+
+body.dark-mode .price-card.popular {
+  background: #333;
+  border-color: #ffd700;
+}
+
+body.dark-mode .price-header h5 {
+  color: white;
+}
+
+body.dark-mode .price-header .price {
+  color: white;
+}
+
+body.dark-mode .price-header .price span {
+  color: #999;
+}
+
+body.dark-mode .payment-modal .modal-content {
+  background: #2d2d2d;
+  color: white;
+}
+
+body.dark-mode .payment-modal .modal-header {
+  border-bottom-color: #404040;
+}
+
+body.dark-mode .selected-plan-info h5 {
+  color: white;
+}
+
+body.dark-mode .payment-method {
+  border-color: #404040;
+  background: #1a1a1a;
+  color: white;
+}
+
+body.dark-mode .payment-method:hover {
+  border-color: #ff4d4d;
+  background: #333;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .banner-text {
+    font-size: 14px;
+    margin-bottom: 15px;
+    justify-content: center;
+    text-align: center;
+  }
+  
+  .text-end {
+    text-align: center !important;
+  }
+  
+  .plans-link {
+    display: block;
+    margin: 10px auto;
+    width: fit-content;
+  }
+  
+  .sponsor-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .sponsor-pricing {
+    grid-template-columns: 1fr;
+  }
+  
+  .plan-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .plan-info {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .plan-price {
+    text-align: center;
+    margin-top: 10px;
+  }
+  
+  .popular-badge {
+    right: 50%;
+    transform: translateX(50%);
+  }
+}
+
+/* Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal.show .modal-content {
+  animation: slideUp 0.3s ease;
+}

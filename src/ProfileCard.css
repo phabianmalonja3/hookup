@@ -1,0 +1,448 @@
+/* src/components/ProfileCard.css */
+
+/* Light Mode (default) */
+:root {
+  --card-bg: #ffffff;
+  --card-border: #f0f0f0;
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --card-shadow-hover: 0 8px 16px rgba(0, 0, 0, 0.1);
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --border-color: #f0f0f0;
+  --verified-bg: rgba(0, 0, 0, 0.7);
+  --like-bg: #ffffff;
+  --like-color: #666666;
+  --like-color-liked: #ff4d4d;
+  --contact-bg: #f8f8f8;
+  --contact-bg-hover: #f0f0f0;
+  --contact-unlocked-bg: #e8f5e9;
+  --contact-unlocked-border: #28a745;
+  --badge-bg: #ffffff;
+  --accent-color: #ff4d4d;
+  --success-color: #28a745;
+  --primary-color: #007bff;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Dark Mode */
+body.dark-mode {
+  --card-bg: #2d2d2d;
+  --card-border: #404040;
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --card-shadow-hover: 0 8px 16px rgba(0, 0, 0, 0.4);
+  --text-primary: #f8f9fa;
+  --text-secondary: #aaaaaa;
+  --text-muted: #888888;
+  --border-color: #404040;
+  --verified-bg: rgba(255, 255, 255, 0.2);
+  --like-bg: #333333;
+  --like-color: #aaaaaa;
+  --like-color-liked: #ff4d4d;
+  --contact-bg: #363636;
+  --contact-bg-hover: #404040;
+  --contact-unlocked-bg: #1e3a2a;
+  --contact-unlocked-border: #28a745;
+  --badge-bg: #2d2d2d;
+  --accent-color: #ff4d4d;
+  --success-color: #28a745;
+  --primary-color: #007bff;
+  --shadow-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Profile Card */
+.profile-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--card-border);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  height: 100%;
+}
+
+.profile-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.profile-card.unlocked {
+  border: 2px solid var(--contact-unlocked-border);
+}
+
+/* Image Container */
+.profile-image-container {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.profile-card:hover .profile-image {
+  transform: scale(1.05);
+}
+
+/* Verified Badge */
+.verified-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--verified-bg);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  backdrop-filter: blur(4px);
+  z-index: 2;
+}
+
+/* Like Button */
+.like-button {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--like-bg);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px var(--shadow-color);
+  color: var(--like-color);
+  transition: all 0.2s ease;
+  z-index: 2;
+}
+
+.like-button:hover {
+  transform: scale(1.1);
+}
+
+.like-button.liked {
+  color: var(--like-color-liked);
+  border-color: var(--like-color-liked);
+}
+
+/* Profile Info */
+.profile-info {
+  padding: 16px;
+}
+
+.profile-name {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.profile-location {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.profile-hobby {
+  color: var(--text-primary);
+  font-size: 13px;
+  margin-bottom: 16px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Contact Locked */
+.contact-locked {
+  background: var(--contact-bg);
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s ease;
+}
+
+.contact-locked:hover {
+  background: var(--contact-bg-hover);
+}
+
+.contact-locked svg {
+  color: var(--accent-color);
+}
+
+.contact-locked span {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.price-badge {
+  margin-left: auto;
+  background: var(--badge-bg) !important;
+  color: var(--accent-color) !important;
+  border: 1px solid var(--accent-color) !important;
+  border-radius: 20px !important;
+  padding: 4px 8px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+/* Contact Unlocked */
+.contact-unlocked {
+  background: var(--contact-unlocked-bg);
+  border-radius: 8px;
+  padding: 12px;
+  border: 1px solid var(--contact-unlocked-border);
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.contact-item:last-child {
+  border-bottom: none;
+}
+
+.contact-item span {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.contact-item svg {
+  color: var(--success-color);
+}
+
+.contact-item:last-child svg {
+  color: var(--primary-color);
+}
+
+.copy-btn {
+  background: transparent;
+  border: 1px solid var(--contact-unlocked-border);
+  color: var(--contact-unlocked-border);
+  padding: 2px 10px;
+  border-radius: 15px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.copy-btn:hover {
+  background: var(--contact-unlocked-border);
+  color: white;
+}
+
+/* Payment Popup */
+.payment-popup .modal-content {
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.payment-popup .modal-header {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.payment-popup .modal-header .modal-title {
+  color: var(--text-primary);
+}
+
+.payment-popup .modal-header .btn-close {
+  filter: var(--close-btn-filter);
+}
+
+/* Price Info */
+.price-info {
+  background: var(--contact-bg);
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.price-amount {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent-color);
+}
+
+/* Provider Options */
+.provider-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.provider-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--card-bg);
+  color: var(--text-primary);
+}
+
+.provider-option:hover {
+  border-color: var(--accent-color);
+  background: var(--contact-bg-hover);
+}
+
+.provider-option.selected {
+  border-color: var(--accent-color);
+  background: var(--contact-bg);
+}
+
+.provider-option input[type="radio"] {
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Payment Instructions */
+.payment-instructions {
+  background: var(--contact-bg);
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+  color: var(--text-primary);
+}
+
+.payment-instructions h6 {
+  color: var(--text-primary);
+}
+
+/* Phone Input */
+.phone-input {
+  background: var(--card-bg);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.phone-input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(255, 77, 77, 0.1);
+}
+
+/* Processing State */
+.payment-processing {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid var(--border-color);
+  border-top: 3px solid var(--accent-color);
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Success State */
+.payment-success {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.payment-success svg {
+  color: var(--success-color);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background: var(--border-color);
+  border-radius: 2px;
+  margin-top: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--success-color);
+  animation: progress 2s ease;
+}
+
+@keyframes progress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+/* Form Elements */
+.form-label {
+  color: var(--text-primary);
+}
+
+.form-text {
+  color: var(--text-muted) !important;
+}
+
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+.text-success {
+  color: var(--success-color) !important;
+}
+
+.text-primary {
+  color: var(--primary-color) !important;
+}
+
+/* Dark Mode Adjustments */
+body.dark-mode .payment-popup .modal-header .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .profile-image-container {
+    height: 180px;
+  }
+  
+  .profile-name {
+    font-size: 16px;
+  }
+  
+  .provider-options {
+    grid-template-columns: 1fr;
+  }
+  
+  .price-info {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+}
