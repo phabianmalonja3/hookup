@@ -1,15 +1,17 @@
-// src/App.js
+// src/pages/Home.js
 import 'bootstrap/dist/css/bootstrap.min.css';
-import '../App'; // Tutaunda CSS yetu
+import '../App.css';
 import NavigationBar from '../components/NavigationBar';
 import BrowseHeader from '../components/BrowseHeader';
 import SearchFilter from '../components/SearchFilter';
 import ProfileCard from '../components/ProfileCard';
 import UpgradeBanner from '../components/UpgradeBanner';
+import CookieConsent from '../components/CookieConsent'; // Import CookieConsent
 import { Container, Row, Col } from 'react-bootstrap';
+import { toast } from 'react-toastify';
 
 function Home() {
-  // Sample profiles data - simplified
+  // Sample profiles data
   const profiles = [
     { 
       id: 1, 
@@ -87,8 +89,10 @@ function Home() {
 
   return (
     <div className="app">
-     
-      <UpgradeBanner />
+      {/* Cookie/Payment Popup */}
+      <CookieConsent />
+      
+      
       <BrowseHeader />
       <SearchFilter />
       
@@ -101,7 +105,6 @@ function Home() {
           ))}
         </Row>
 
-        {/* Load More Button - Simplified */}
         <div className="text-center mt-5">
           <button className="btn-load-more">
             Onyesha Zaidi
@@ -114,4 +117,4 @@ function Home() {
   );
 }
 
-export default  Home;
+export default Home;

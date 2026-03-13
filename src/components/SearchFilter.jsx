@@ -1,19 +1,20 @@
 // src/components/SearchFilter.js
 import React, { useState, useRef, useEffect } from 'react';
-import { Container } from 'react-bootstrap';
-import { Search, GeoAlt } from 'react-bootstrap-icons';
-import '../SearchFilter.css'; // Tumia CSS file yake yenyewe
+import { Button, Container } from 'react-bootstrap';
+import { Search, GeoAlt, Lock, Gem, Whatsapp, Unlock } from 'react-bootstrap-icons';
+import '../SearchFilter.css';
+import { Link } from 'react-router-dom';
 
 function SearchFilter() {
   const [searchText, setSearchText] = useState('');
-  const [selectedRegion, setSelectedRegion] = useState('Mikoa Yote');
+  const [selectedRegion, setSelectedRegion] = useState('All Counties');
   const [showRegions, setShowRegions] = useState(false);
   
   const dropdownRef = useRef(null);
   const searchInputRef = useRef(null);
 
   const regions = [
-    'Mikoa Yote',
+    'All Counties',
     'Dar es Salaam',
     'Arusha',
     'Mwanza',
@@ -58,14 +59,12 @@ function SearchFilter() {
   const handleSearch = (e) => {
     e.preventDefault();
     console.log('Searching for:', searchText, 'in', selectedRegion);
-    // Add your search logic here
   };
 
   const selectRegion = (region) => {
     setSelectedRegion(region);
     setShowRegions(false);
     
-    // Focus back on search input after selecting region
     if (searchInputRef.current) {
       searchInputRef.current.focus();
     }
@@ -81,17 +80,16 @@ function SearchFilter() {
   return (
     <div className="search-filter">
       <Container>
+        {/* Search and Filter Section */}
         <div className="search-filter-content">
           {/* Search Form */}
           <form onSubmit={handleSearch} className="search-form">
             <div className="search-input-wrapper">
-              <Search className="search-icon" size={18} />
-              
               <input
                 ref={searchInputRef}
                 type="text"
                 className="search-input"
-                placeholder="Tafuta kwa jina, hobby, au mahali..."
+                placeholder="Search by name, interest, or keyword..."
                 value={searchText}
                 onChange={(e) => setSearchText(e.target.value)}
               />
@@ -109,7 +107,7 @@ function SearchFilter() {
               
               <button type="submit" className="search-submit">
                 <Search size={16} className="me-1" />
-                Tafuta
+                Search
               </button>
             </div>
           </form>
@@ -117,7 +115,7 @@ function SearchFilter() {
           {/* Region Filter */}
           <div className="region-filter-wrapper" ref={dropdownRef}>
             <button
-              className={`region-selector ${selectedRegion !== 'Mikoa Yote' ? 'active' : ''}`}
+              className={`region-selector ${selectedRegion !== 'All Counties' ? 'active' : ''}`}
               onClick={() => setShowRegions(!showRegions)}
               type="button"
             >
@@ -131,7 +129,7 @@ function SearchFilter() {
               <div className="region-dropdown">
                 <div className="region-dropdown-header">
                   <GeoAlt size={14} className="me-2" />
-                  <span>Chagua mkoa</span>
+                  <span>Select County</span>
                 </div>
                 
                 <div className="region-list">
@@ -151,6 +149,32 @@ function SearchFilter() {
                 </div>
               </div>
             )}
+          </div>
+        </div>
+
+        {/* ============================================ */}
+        {/* SPONSOR BANNER - Added Below */}
+        {/* ============================================ */}
+        <div className="sponsor-banner">
+          <div className="sponsor-banner-content">
+            <div className="sponsor-message">
+              <Lock className="sponsor-lock-icon" size={18} />
+              <span className="sponsor-text">
+                <Whatsapp className="whatsapp-icon" size={16} />
+                Upgrade to view WhatsApp contacts — unlock all profiles instantly
+              </span>
+            </div>
+            
+            <div className="sponsor-actions">
+              <button className="plans-link">
+                See Plans from Tsh 2,999 →
+              </button>
+              
+              <Button as={Link} to="/sponsor/register" className="sponsor-button">
+                <Gem className="me-2" size={16} />
+                Become a Sponsor
+              </Button >
+            </div>
           </div>
         </div>
       </Container>
